@@ -1,0 +1,58 @@
+GOOGLE AI STUDIO — BUILD MODE MASTER PROMPT
+
+Create and improve a complete playable browser-based first-person 3D educational action game called CODE RED: COMBAT MEDIC. Use Babylon.js for ALL 3D rendering, not Three.js or 2D canvas for the game world. It should resemble the pacing, atmosphere, and high production value of a modern military first-person action game, but be an original game with no copyrighted Call of Duty branding, art, characters, maps, music, or UI. Medicine and physiological decision-making, not shooting, are the primary mechanics.
+
+IMPORTANT STARTING POINT: I have supplied a working HTML Babylon.js prototype, index.html. IMPORT IT AND PRESERVE ITS EXISTING PLAYABLE GAME LOOP. You may refactor to a componentized app, but do not replace Babylon.js, reduce it to a static mockup, or break first-person movement. Start by running the existing game and fixing any issues. If the environment uses React/Vite, mount Babylon.js in a full-screen canvas and clean up engine/scene event listeners properly on unmount. Do not claim features have been implemented until the code actually renders and can be played.
+
+GAME IDENTITY
+- Title: CODE RED: Combat Medic. Subtitle: Operation Nightfall.
+- Browser game played on desktop, responsive start/menu/debrief UI.
+- Photorealistic-inspired original 3D military rescue atmosphere: abandoned urban blocks, realistic-scale cover, concrete barriers, military medical gear, helicopter evacuation area, dust, floodlights, blue-hour lighting, subtle fog, shadows, ambient radio chatter, restrained soundtrack. Optimize for average laptops.
+- No external paid assets required. Prefer procedural low/mid-poly geometry first, then optionally add legally reusable GLB/GLTF assets with proper licensing. Ensure fallback geometry works if external assets fail.
+- First-person view: WASD move, mouse-look with pointer lock, Shift sprint, E interact, M medical kit, Esc unlock pointer. Visible HUD with objective, mission clock, context-sensitive prompts, patient vitals and subtitles. Add optional pause, help and sensitivity controls.
+- Use readable tactical fonts and restrained dark slate, cyan/green and emergency red color palette. All text must be actual HTML/CSS overlay, not text generated inside images.
+
+FULL CAMPAIGN (EXPAND THE EXISTING FIRST MISSION)
+MISSION 1: CRITICAL BLOOD LOSS — rescue a teammate with life-threatening extremity bleeding in an urban evacuation zone. Find the casualty, assess the injury, choose appropriate hemorrhage control, observe physiological response, and transfer care at helicopter extraction. Wrong prioritization, such as suturing an uncontrolled hemorrhage or treating IV placement as bleeding control, should result in meaningful feedback and measurable deterioration. Do not give step-by-step instructions for medical procedures; portray training interactions at a safe conceptual level.
+MISSION 2: NO PULSE — at a secure medical station, find an unresponsive patient, check responsiveness and breathing, initiate appropriate CPR/AED response in an instructional rhythm-based game, and summon emergency help. Model circulation conceptually and explain the relationship between compressions and cardiac output. Avoid overpromising simulation realism.
+MISSION 3: STABILIZATION — in a forward medical facility, assist a clinician with an IV after clinical assessment, observe how fluid status and vascular volume affect blood pressure, and distinguish the need for vascular access from the need to control external hemorrhage. Keep this as non-instructional, simplified simulation; do not teach physical cannulation details.
+MISSION 4: EMERGENCY MEDICATION — identify the red flags of a simulated severe allergic reaction, choose the prescribed emergency response and summon emergency services. Model the relationship between airway narrowing, vascular resistance, and oxygenation. No real-world dosing or administration tutorial.
+MISSION 5: FINAL EXTRACTION — multi-casualty rescue and triage under time pressure. Prioritize immediate threats, stabilize and evacuate patients, and perform simplified wound closure only on an appropriate stable patient at a medical facility. The stitching mechanic should be a short, accessible accuracy/timing challenge, not a detailed surgical technique tutorial.
+
+GAMEPLAY LOOP
+1. Receive radio briefing with location and objectives.
+2. Navigate the 3D world and use environmental clues to find casualties.
+3. Focus on a patient or interaction object; press E to assess.
+4. Reveal a patient card with symptoms and vital signs after assessment (no omniscient diagnosis before assessment).
+5. Open medical equipment menu, make a choice, complete simple appropriate non-instructional mini-interaction.
+6. Physiological variables change continuously, and the player sees the consequences.
+7. Extract or stabilize the patient, score the mission, and show a short physiology debrief explaining correct priorities and alternatives.
+8. Unlock the next mission and show a campaign progress map. Include restart and skip-inaccessible-level safeguards.
+
+PHYSIOLOGY SIMULATION
+Create a distinct modular PatientState and PhysiologyEngine independent of rendering. Parameters should include: bloodVolumePercent, heartRate, systolicBP, diastolicBP, respiratoryRate, oxygenSaturation, consciousnessState, externalBleedingRate, shockSeverity, airwayStatus, perfusionScore, and treatmentHistory.
+At least 5–10 Hz update cadence, but integrate time step correctly. Use believable qualitative trends rather than inaccurate exact clinical predictions. Example: significant hemorrhage reduces circulating volume, may trigger compensatory tachycardia, then hypotension and impaired perfusion. SpO2 may stay normal even with severe blood loss. Stopping external hemorrhage stops ongoing blood loss but DOES NOT instantly replenish lost blood or fully normalize vital signs. Avoid falsely equating SpO2 with oxygen delivery. For other missions, ensure condition-specific physiology and treatment responses. Add difficulty and an optional 'explain physiology' layer that connects concepts to the relevant scenario.
+
+MISSION 1 ACCEPTANCE TESTS
+- Start screen shows a Begin Operation button that enters the 3D scene.
+- WASD movement, mouse-look and Shift sprint work after pointer lock.
+- Character cannot walk through intended solid walls and barriers.
+- Objective points toward casualty; E interaction appears only near relevant object.
+- Patient card appears only when assessed.
+- Medical-kit button M opens actionable controls; selecting an inappropriate tool produces feedback and consequences, not a success state.
+- Choosing hemorrhage control stops bleeding loss; blood volume remains depleted.
+- Patient may deteriorate when untreated; failure and restart operate correctly.
+- Player can walk to extraction and press E to win, see a score and physiology debrief.
+- Pause/unlock pointer control is functional; all modal buttons work.
+- No blank canvas, no missing imports, no console exceptions.
+
+MILESTONES AND ARCHITECTURE
+FIRST: Make existing mission stable and improve it: waypoint navigation, lighting, visible recognizable casualty, med kit panels, consistent collision boundaries, fullscreen canvas, useful visual feedback, polished end screen.
+SECOND: Add modular mission state machine and patient physiology so that all five missions can be loaded.
+THIRD: Implement mission 2, test it; then mission 3, 4, and 5 sequentially. Preserve previously working missions.
+FOURTH: Add menu campaign selection, saved progress using localStorage, optional sound settings, accessibility captions, player help.
+FIFTH: polish environment models, character animations, environmental audio and mission transitions; ensure assets are licensed or original.
+
+Deliver the ACTUAL CODE and a LIVE WORKING PREVIEW, not just a design pitch. State explicitly which missions are fully playable versus placeholders. No backend, secrets, Gemini API calls, or paid dependencies required for core gameplay. Favor robustness over spectacular but nonfunctional graphics. Keep medical content educational and fictional, not clinical advice.
+
+AFTER THE FIRST GENERATION, ASK ME TO TEST THE FIRST MISSION AND THEN HELP ME ITERATE ON SPECIFIC ISSUES, WHILE KEEPING THE GAME PLAYABLE.
